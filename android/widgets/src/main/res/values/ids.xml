@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="tap_clock" type="id" />
+    <item name="tap_date" type="id" />
+    <item name="tap_weather" type="id" />
+</resources>

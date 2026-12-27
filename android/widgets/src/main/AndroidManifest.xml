@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <queries>
+        <package android:name="com.sec.android.daemonapp" />
+        <package android:name="com.sec.android.app.clockpackage" />
+        <package android:name="com.samsung.android.calendar" />
+    </queries>
+
+    <!-- No launcher entry: the app lives in the widget picker only. -->
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_app"
+        android:label="@string/app_name"
+        android:supportsRtl="false"
+        android:theme="@style/Theme.Settings">
+
+        <activity
+            android:name=".SettingsActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:taskAffinity="">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <service
+            android:name=".RefreshJob"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <receiver
+            android:name=".TwilightWidget"
+            android:exported="true"
+            android:label="@string/twilight_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/twilight" />
+        </receiver>
+
+        <receiver
+            android:name=".GaugeWidget"
+            android:exported="true"
+            android:label="@string/gauge_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/gauge" />
+        </receiver>
+
+        <receiver
+            android:name=".PosterWidget"
+            android:exported="true"
+            android:label="@string/poster_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/poster" />
+        </receiver>
+
+        <receiver
+            android:name=".LineWidget"
+            android:exported="true"
+            android:label="@string/line_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/line" />
+        </receiver>
+
+        <receiver
+            android:name=".RidgeWidget"
+            android:exported="true"
+            android:label="@string/ridge_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/ridge" />
+        </receiver>
+
+        <receiver
+            android:name=".WeekdayWidget"
+            android:exported="true"
+            android:label="@string/weekday_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/weekday" />
+        </receiver>
+
+        <receiver
+            android:name=".HourWidget"
+            android:exported="true"
+            android:label="@string/hour_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/hour" />
+        </receiver>
+
+        <receiver
+            android:name=".CircuitWidget"
+            android:exported="true"
+            android:label="@string/circuit_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/circuit" />
+        </receiver>
+
+        <receiver
+            android:name=".CityWidget"
+            android:exported="true"
+            android:label="@string/city_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/city" />
+        </receiver>
+
+        <receiver
+            android:name=".StarsWidget"
+            android:exported="true"
+            android:label="@string/stars_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/stars" />
+        </receiver>
+
+        <receiver
+            android:name=".TideWidget"
+            android:exported="true"
+            android:label="@string/tide_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tide" />
+        </receiver>
+
+        <receiver
+            android:name=".FlowerWidget"
+            android:exported="true"
+            android:label="@string/flower_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/flower" />
+        </receiver>
+
+        <receiver
+            android:name=".AuroraWidget"
+            android:exported="true"
+            android:label="@string/aurora_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/aurora" />
+        </receiver>
+
+        <receiver
+            android:name=".VinylWidget"
+            android:exported="true"
+            android:label="@string/vinyl_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/vinyl" />
+        </receiver>
+
+        <receiver
+            android:name=".MoonWidget"
+            android:exported="true"
+            android:label="@string/moon_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/moon" />
+        </receiver>
+
+        <receiver
+            android:name=".WordsWidget"
+            android:exported="true"
+            android:label="@string/words_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/words" />
+        </receiver>
+
+        <receiver
+            android:name=".TunerWidget"
+            android:exported="true"
+            android:label="@string/tuner_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/tuner" />
+        </receiver>
+
+        <receiver
+            android:name=".YearWidget"
+            android:exported="true"
+            android:label="@string/year_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/year" />
+        </receiver>
+
+        <receiver
+            android:name=".BeachWidget"
+            android:exported="true"
+            android:label="@string/beach_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/beach" />
+        </receiver>
+    </application>
+</manifest>

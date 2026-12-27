@@ -1,0 +1,7 @@
+# Usados pelos scripts Python desta pasta
+colorama
+pillow
+pycryptodome
+qrcode
+requests
+zeroconf

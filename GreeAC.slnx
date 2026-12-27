@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GreeAC.App/GreeAC.App.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/GreeAC.Core/GreeAC.Core.csproj" />
+    <Project Path="src/PcRemote/PcRemote.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PcRemote.Tests/PcRemote.Tests.csproj" />
+    <Project Path="tests/GreeAC.Core.Tests/GreeAC.Core.Tests.csproj" />
+  </Folder>
+</Solution>

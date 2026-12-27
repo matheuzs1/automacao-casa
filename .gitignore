@@ -1,0 +1,26 @@
+# Build
+bin/
+obj/
+build/
+.gradle/
+.kotlin/
+*.apk
+*.aab
+__pycache__/
+
+# IDE
+.vs/
+.idea/
+.vscode/
+*.user
+*.iml
+
+# Nunca publicar: chaves e dados dos aparelhos
+local.properties
+*.jks
+*.keystore
+device.json
+pc_setup.json
+lamp_setup.json
+/key
+.env

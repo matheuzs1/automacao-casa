@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <!-- Keep bin/obj outside the project: cloud sync tools lock files mid-build. -->
+    <ArtifactsPath>$(LOCALAPPDATA)\GreeAC.build</ArtifactsPath>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+</Project>

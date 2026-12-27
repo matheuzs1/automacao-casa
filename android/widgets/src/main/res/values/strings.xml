@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Hora e clima</string>
+    <string name="twilight_name">Crepúsculo</string>
+    <string name="twilight_about">O sol ou a lua no arco do dia, com hora, clima e data</string>
+    <string name="gauge_name">Painel</string>
+    <string name="gauge_about">Hora em um mostrador de carro, com clima e data</string>
+    <string name="poster_name">Cartaz</string>
+    <string name="poster_about">Hora e minutos grandes, um sobre o outro</string>
+    <string name="line_name">Linha</string>
+    <string name="line_about">Hora, data e clima em uma linha</string>
+    <string name="ridge_name">Serra</string>
+    <string name="ridge_about">A temperatura do dia em forma de montanha</string>
+    <string name="weekday_name">Dia</string>
+    <string name="weekday_about">Dia da semana em destaque, com hora e clima</string>
+    <string name="hour_name">Hora</string>
+    <string name="hour_about">Só a hora, grande e fina</string>
+    <string name="circuit_name">Circuito</string>
+    <string name="circuit_about">O dia é uma volta na pista e o ponto é agora</string>
+    <string name="city_name">Cidade</string>
+    <string name="city_about">24 prédios com a altura da temperatura; as janelas acendem com as horas</string>
+    <string name="stars_name">Constelação</string>
+    <string name="stars_about">A hora desenhada com estrelas</string>
+    <string name="tide_name">Maré</string>
+    <string name="tide_about">Números vazados que enchem de água até a hora virar</string>
+    <string name="flower_name">Flor</string>
+    <string name="flower_about">24 pétalas com a temperatura de cada hora</string>
+    <string name="aurora_name">Aurora</string>
+    <string name="aurora_about">Máximas e mínimas da semana em uma faixa de luz</string>
+    <string name="vinyl_name">Vinil</string>
+    <string name="vinyl_about">Lado A até o meio-dia, lado B depois; a agulha é agora</string>
+    <string name="moon_name">Lua</string>
+    <string name="moon_about">A fase real da lua desta noite, com a hora</string>
+    <string name="words_name">Por extenso</string>
+    <string name="words_about">A hora escrita em palavras</string>
+    <string name="tuner_name">Sintonia</string>
+    <string name="tuner_about">As horas correm como em um rádio antigo</string>
+    <string name="year_name">Ano</string>
+    <string name="year_about">Uma luz para cada dia do ano</string>
+    <string name="beach_name">Praia</string>
+    <string name="beach_about">O sol se põe no mar na hora certa</string>
+</resources>

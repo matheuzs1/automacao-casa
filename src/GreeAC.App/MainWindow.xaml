@@ -1,0 +1,232 @@
+<Window
+    x:Class="GreeAC.App.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Ar-condicionado">
+
+    <Window.SystemBackdrop>
+        <DesktopAcrylicBackdrop />
+    </Window.SystemBackdrop>
+
+    <Grid x:Name="Root">
+        <Grid.Resources>
+            <!-- One brush for the mode color; animating it recolors every control at once. -->
+            <SolidColorBrush x:Key="ModeBrush" Color="#2F8CFF" />
+            <SolidColorBrush x:Key="TrackBrush" Color="#33808080" />
+
+            <SolidColorBrush x:Key="ToggleButtonBorderBrushChecked" Color="Transparent" />
+            <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPointerOver" Color="#26FFFFFF" />
+            <SolidColorBrush x:Key="ToggleButtonBorderBrushCheckedPressed" Color="Transparent" />
+
+            <!-- Mode icons drawn as strokes on a 16x16 grid. -->
+            <x:String x:Key="IconCool">M8,1 V15 M1.9,4.5 L14.1,11.5 M1.9,11.5 L14.1,4.5 M6,2.3 L8,3.8 L10,2.3 M6,13.7 L8,12.2 L10,13.7 M2.3,7 L3.9,8 L2.3,9 M13.7,7 L12.1,8 L13.7,9</x:String>
+            <x:String x:Key="IconHeat">M11,8 A3,3 0 1 1 5,8 A3,3 0 1 1 11,8 Z M8,1 V2.6 M8,13.4 V15 M1,8 H2.6 M13.4,8 H15 M3.05,3.05 L4.2,4.2 M11.8,11.8 L12.95,12.95 M3.05,12.95 L4.2,11.8 M11.8,4.2 L12.95,3.05</x:String>
+            <x:String x:Key="IconDry">M8,1.6 C8,1.6 3.6,6.8 3.6,10 A4.4,4.4 0 0 0 12.4,10 C12.4,6.8 8,1.6 8,1.6 Z</x:String>
+            <x:String x:Key="IconFan">M1.5,6 H10 A2.2,2.2 0 1 0 7.8,3.8 M1.5,10.2 H12.3 A2.2,2.2 0 1 1 10.1,12.4 M1.5,8.1 H6.5</x:String>
+            <x:String x:Key="IconAuto">M13.6,8 A5.6,5.6 0 1 1 11.9,4 M12.2,1.4 V4.3 H9.3</x:String>
+        </Grid.Resources>
+
+        <Grid x:Name="ContentRoot" Padding="16,14,16,16" RowSpacing="14">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- Header: name + live status, power on the right. -->
+            <Grid x:Name="Header" Grid.Row="0" ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Spacing="1">
+                    <TextBlock Text="Ar-condicionado" FontSize="15" FontWeight="SemiBold" />
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <ProgressRing x:Name="StatusRing" Width="12" Height="12" IsActive="False" Visibility="Collapsed" />
+                        <TextBlock x:Name="StatusText" Text="Conectando…" FontSize="12" Opacity="0.68" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </StackPanel>
+                <Grid Grid.Column="1" Width="52" Height="52">
+                    <Ellipse x:Name="PowerRing" Fill="{StaticResource ModeBrush}" Width="44" Height="44" />
+                    <ToggleButton x:Name="PowerButton" Width="44" Height="44" Padding="0" CornerRadius="22"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  ToolTipService.ToolTip="Ligar / desligar" Click="OnPowerClick"
+                                  AutomationProperties.Name="Ligar ou desligar">
+                        <FontIcon Glyph="&#xE7E8;" FontFamily="{StaticResource IconFont}" FontSize="17" />
+                    </ToggleButton>
+                </Grid>
+            </Grid>
+
+            <!-- Thermostat dial. -->
+            <Grid x:Name="DialHost" Grid.Row="1" Width="248" Height="236" HorizontalAlignment="Center"
+                  Background="Transparent"
+                  PointerPressed="OnDialPointerPressed" PointerMoved="OnDialPointerMoved"
+                  PointerReleased="OnDialPointerReleased" PointerCanceled="OnDialPointerReleased"
+                  PointerCaptureLost="OnDialPointerReleased" PointerWheelChanged="OnDialWheel"
+                  AutomationProperties.Name="Temperatura">
+
+                <!-- Breathing glow in the mode color. -->
+                <Ellipse x:Name="DialGlow" Width="210" Height="210" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,19,0,0">
+                    <Ellipse.Fill>
+                        <RadialGradientBrush>
+                            <GradientStop x:Name="GlowStop" Color="#402F8CFF" Offset="0" />
+                            <GradientStop x:Name="GlowMid" Color="#142F8CFF" Offset="0.6" />
+                            <GradientStop x:Name="GlowEdge" Color="#002F8CFF" Offset="1" />
+                        </RadialGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+
+                <Canvas x:Name="DialCanvas" Width="248" Height="248" HorizontalAlignment="Center" VerticalAlignment="Top">
+                    <Canvas x:Name="TickLayer" />
+                    <Path x:Name="TrackArc" Stroke="{StaticResource TrackBrush}" StrokeThickness="10"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
+                    <Path x:Name="ValueArc" StrokeThickness="10" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                        <Path.Stroke>
+                            <LinearGradientBrush StartPoint="0,1" EndPoint="1,0">
+                                <GradientStop x:Name="ArcStopA" Color="#7FB8FF" Offset="0" />
+                                <GradientStop x:Name="ArcStopB" Color="#2F8CFF" Offset="1" />
+                            </LinearGradientBrush>
+                        </Path.Stroke>
+                    </Path>
+
+                    <!-- Rotating comet: shows the unit is running; speed follows the fan. -->
+                    <Grid x:Name="Comet" Width="248" Height="248">
+                        <Path x:Name="CometArc" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round">
+                            <Path.Stroke>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop x:Name="CometStopA" Color="#002F8CFF" Offset="0" />
+                                    <GradientStop x:Name="CometStopB" Color="#CC2F8CFF" Offset="1" />
+                                </LinearGradientBrush>
+                            </Path.Stroke>
+                        </Path>
+                    </Grid>
+
+                    <Grid x:Name="Thumb" Width="26" Height="26">
+                        <Ellipse Fill="{StaticResource ModeBrush}" Opacity="0.3" Width="26" Height="26" />
+                        <Ellipse Fill="White" Width="16" Height="16" />
+                    </Grid>
+                </Canvas>
+
+                <!-- Center readout. -->
+                <StackPanel x:Name="Readout" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,62,0,0" Spacing="0" IsHitTestVisible="False">
+                    <Path x:Name="ReadoutModeIcon" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center"
+                          Stroke="{StaticResource ModeBrush}" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                          StrokeLineJoin="Round" />
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="12,0,0,0">
+                        <Grid x:Name="DigitsHost" Height="74" MinWidth="86">
+                            <TextBlock x:Name="DigitsA" Text="25" FontSize="64" FontWeight="Light" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" LineHeight="74" LineStackingStrategy="BlockLineHeight" />
+                            <TextBlock x:Name="DigitsB" Text="" FontSize="64" FontWeight="Light" HorizontalAlignment="Center"
+                                       VerticalAlignment="Center" LineHeight="74" LineStackingStrategy="BlockLineHeight" />
+                        </Grid>
+                        <TextBlock Text="°" FontSize="30" FontWeight="Light" Margin="0,8,0,0" VerticalAlignment="Top" Opacity="0.85" />
+                    </StackPanel>
+                    <TextBlock x:Name="RoomText" Text="Ambiente --°" FontSize="12" Opacity="0.65" HorizontalAlignment="Center" />
+                </StackPanel>
+
+                <!-- Fine steps in the arc's bottom gap. -->
+                <StackPanel Orientation="Horizontal" Spacing="44" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,4">
+                    <RepeatButton x:Name="MinusButton" Style="{StaticResource RoundIconButtonStyle}" Click="OnMinusClick"
+                                  AutomationProperties.Name="Diminuir temperatura">
+                        <FontIcon Glyph="&#xE738;" FontFamily="{StaticResource IconFont}" FontSize="12" />
+                    </RepeatButton>
+                    <RepeatButton x:Name="PlusButton" Style="{StaticResource RoundIconButtonStyle}" Click="OnPlusClick"
+                                  AutomationProperties.Name="Aumentar temperatura">
+                        <FontIcon Glyph="&#xE710;" FontFamily="{StaticResource IconFont}" FontSize="12" />
+                    </RepeatButton>
+                </StackPanel>
+            </Grid>
+
+            <!-- Mode: segmented control with a sliding pill. Buttons are added in code. -->
+            <Grid x:Name="ModeBar" Grid.Row="2" Height="58" CornerRadius="12" Padding="4"
+                  Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Border x:Name="ModePill" CornerRadius="9" Background="{StaticResource ModeBrush}" HorizontalAlignment="Left" />
+            </Grid>
+
+            <!-- Fan speed: auto + five bars. Buttons are added in code. -->
+            <Grid x:Name="FanBar" Grid.Row="3" Height="52" CornerRadius="12" Padding="14,0,6,0" ColumnSpacing="8"
+                  Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                  BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel VerticalAlignment="Center" Spacing="0">
+                    <TextBlock Text="Ventilação" FontSize="12" Opacity="0.68" />
+                    <TextBlock x:Name="FanValue" Text="Auto" FontSize="14" FontWeight="SemiBold" />
+                </StackPanel>
+                <StackPanel x:Name="FanButtons" Grid.Column="1" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center" />
+            </Grid>
+
+            <!-- Feature tiles, Quick Settings style. -->
+            <Grid x:Name="Tiles" Grid.Row="4" ColumnSpacing="8" RowSpacing="8">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <ToggleButton x:Name="TurboTile" Style="{StaticResource TileToggleStyle}" Click="OnTurboClick" AutomationProperties.Name="Turbo">
+                    <StackPanel Spacing="6"><FontIcon Glyph="&#xE945;" FontFamily="{StaticResource IconFont}" FontSize="16" /><TextBlock Text="Turbo" FontSize="11" HorizontalAlignment="Center" /></StackPanel>
+                </ToggleButton>
+                <ToggleButton x:Name="QuietTile" Grid.Column="1" Style="{StaticResource TileToggleStyle}" Click="OnQuietClick" AutomationProperties.Name="Silencioso">
+                    <StackPanel Spacing="6"><FontIcon Glyph="&#xE74F;" FontFamily="{StaticResource IconFont}" FontSize="16" /><TextBlock Text="Silencioso" FontSize="11" HorizontalAlignment="Center" /></StackPanel>
+                </ToggleButton>
+                <ToggleButton x:Name="SleepTile" Grid.Column="2" Style="{StaticResource TileToggleStyle}" Click="OnSleepClick" AutomationProperties.Name="Sleep">
+                    <StackPanel Spacing="6"><FontIcon Glyph="&#xE708;" FontFamily="{StaticResource IconFont}" FontSize="16" /><TextBlock Text="Sleep" FontSize="11" HorizontalAlignment="Center" /></StackPanel>
+                </ToggleButton>
+                <ToggleButton x:Name="SwingTile" Grid.Column="3" Style="{StaticResource TileToggleStyle}" Click="OnSwingClick" AutomationProperties.Name="Oscilar"
+                              ToolTipService.ToolTip="Clique direito: posição fixa">
+                    <StackPanel Spacing="6"><FontIcon Glyph="&#xE8CB;" FontFamily="{StaticResource IconFont}" FontSize="16" /><TextBlock x:Name="SwingLabel" Text="Oscilar" FontSize="11" HorizontalAlignment="Center" /></StackPanel>
+                    <ToggleButton.ContextFlyout>
+                        <MenuFlyout x:Name="SwingMenu" Placement="Top" />
+                    </ToggleButton.ContextFlyout>
+                </ToggleButton>
+
+                <ToggleButton x:Name="LightTile" Grid.Row="1" Style="{StaticResource TileToggleStyle}" Click="OnLightClick" AutomationProperties.Name="Luz do display">
+                    <StackPanel Spacing="6"><FontIcon Glyph="&#xEA80;" FontFamily="{StaticResource IconFont}" FontSize="16" /><TextBlock Text="Luz" FontSize="11" HorizontalAlignment="Center" /></StackPanel>
+                </ToggleButton>
+                <ToggleButton x:Name="HealthTile" Grid.Row="1" Grid.Column="1" Style="{StaticResource TileToggleStyle}" Click="OnHealthClick" AutomationProperties.Name="Saúde"
+                              ToolTipService.ToolTip="Ionizador">
+                    <StackPanel Spacing="6"><FontIcon Glyph="&#xE95E;" FontFamily="{StaticResource IconFont}" FontSize="16" /><TextBlock Text="Saúde" FontSize="11" HorizontalAlignment="Center" /></StackPanel>
+                </ToggleButton>
+                <ToggleButton x:Name="XFanTile" Grid.Row="1" Grid.Column="2" Style="{StaticResource TileToggleStyle}" Click="OnXFanClick" AutomationProperties.Name="X-Fan"
+                              ToolTipService.ToolTip="Seca a serpentina ao desligar">
+                    <StackPanel Spacing="6"><FontIcon Glyph="&#xE7AD;" FontFamily="{StaticResource IconFont}" FontSize="16" /><TextBlock Text="X-Fan" FontSize="11" HorizontalAlignment="Center" /></StackPanel>
+                </ToggleButton>
+                <ToggleButton x:Name="SaveTile" Grid.Row="1" Grid.Column="3" Style="{StaticResource TileToggleStyle}" Click="OnSaveClick" AutomationProperties.Name="Economia">
+                    <StackPanel Spacing="6"><FontIcon Glyph="&#xEC0A;" FontFamily="{StaticResource IconFont}" FontSize="16" /><TextBlock Text="Economia" FontSize="11" HorizontalAlignment="Center" /></StackPanel>
+                </ToggleButton>
+            </Grid>
+
+            <!-- First run / not found. -->
+            <Grid x:Name="SearchOverlay" Grid.RowSpan="5" Margin="-16,-14,-16,-16"
+                  Background="{ThemeResource SolidBackgroundFillColorBaseBrush}">
+                <Grid.OpacityTransition>
+                    <ScalarTransition Duration="0:0:0.3" />
+                </Grid.OpacityTransition>
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="14" MaxWidth="260">
+                    <ProgressRing x:Name="SearchRing" IsActive="True" Width="40" Height="40" />
+                    <TextBlock x:Name="SearchTitle" Text="Procurando o ar-condicionado…" FontSize="16" FontWeight="SemiBold" TextAlignment="Center" TextWrapping="Wrap" />
+                    <TextBlock Text="Ele precisa estar na mesma rede Wi-Fi deste computador." FontSize="12" Opacity="0.7" TextAlignment="Center" TextWrapping="Wrap" />
+                    <Button x:Name="RetryButton" Content="Tentar novamente" HorizontalAlignment="Center" Visibility="Collapsed" Click="OnRediscoverClick" Style="{StaticResource AccentButtonStyle}" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Grid>
+</Window>
